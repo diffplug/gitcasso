@@ -1,16 +1,14 @@
 import type { BadgePopupProps } from "@/components/Badge"
+import { timeAgo } from "@/components/misc"
 
-export function TimePreview({ row: _row }: BadgePopupProps) {
+export function TimePreview({ row }: BadgePopupProps) {
   return (
-    <>
-      TODO{" "}
-      <a
-        href="https://github.com/diffplug/gitcasso/issues/83"
-        className="underline"
-      >
-        #83
-      </a>
-      : show the revision history of the comment
-    </>
+    <ul>
+      {row.draftTimes.map((t, i) => (
+        <li key={i}>
+          v{i + 1}: {timeAgo(t)}
+        </li>
+      ))}
+    </ul>
   )
 }

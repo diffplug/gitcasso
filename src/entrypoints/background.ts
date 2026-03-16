@@ -33,6 +33,7 @@ interface Draft {
 export interface CommentTableRow {
   spot: CommentSpot
   latestDraft: Draft
+  draftTimes: number[]
   isOpenTab: boolean
   isSent: boolean
   isTrashed: boolean
@@ -118,6 +119,7 @@ export function handlePopupMessage(
       (storage) => {
         const [time, content] = storage.drafts.at(-1)!
         const row: CommentTableRow = {
+          draftTimes: storage.drafts.map(([t]) => t),
           isOpenTab: true,
           isSent: storage.sentOn != null,
           isTrashed: storage.trashedOn != null,

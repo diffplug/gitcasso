@@ -55,6 +55,7 @@ export function Replica() {
     <PopupRoot
       drafts={sampleSpots.map((storage) => {
         const row: CommentTableRow = {
+          draftTimes: storage.drafts.map(([t]) => t),
           isOpenTab: true,
           isSent: true,
           isTrashed: false,

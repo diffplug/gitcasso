@@ -13,6 +13,11 @@ const withSpot = <T extends CommentSpot>(spot: T): T => spot
 
 export const generateMockDrafts = (): CommentTableRow[] => [
   {
+    draftTimes: [
+      Date.now() - 1000 * 60 * 60,
+      Date.now() - 1000 * 60 * 45,
+      Date.now() - 1000 * 60 * 30,
+    ],
     isOpenTab: true,
     isSent: false,
     isTrashed: false,
@@ -51,6 +56,7 @@ export const generateMockDrafts = (): CommentTableRow[] => [
     } satisfies GitHubPrAppendSpot),
   },
   {
+    draftTimes: [Date.now() - 1000 * 60 * 60 * 2],
     isOpenTab: false,
     isSent: false,
     isTrashed: false,
@@ -78,6 +84,10 @@ export const generateMockDrafts = (): CommentTableRow[] => [
     } satisfies RedditSpot),
   },
   {
+    draftTimes: [
+      Date.now() - 1000 * 60 * 60 * 6,
+      Date.now() - 1000 * 60 * 60 * 5,
+    ],
     isOpenTab: true,
     isSent: false,
     isTrashed: false,
@@ -107,6 +117,7 @@ export const generateMockDrafts = (): CommentTableRow[] => [
     } satisfies GitHubIssueAppendSpot),
   },
   {
+    draftTimes: [Date.now() - 1000 * 60 * 60 * 24],
     isOpenTab: false,
     isSent: true,
     isTrashed: false,
@@ -146,6 +157,10 @@ export const generateMockDrafts = (): CommentTableRow[] => [
     } satisfies GitHubPrAppendSpot),
   },
   {
+    draftTimes: [
+      Date.now() - 1000 * 60 * 60 * 50,
+      Date.now() - 1000 * 60 * 60 * 48,
+    ],
     isOpenTab: true,
     isSent: false,
     isTrashed: true,
