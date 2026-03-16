@@ -1,16 +1,14 @@
 import type { BadgePopupProps } from "@/components/Badge"
 
-export function ImagePreview({ row: _row }: BadgePopupProps) {
+export function ImagePreview({ row }: BadgePopupProps) {
+  const images = row.latestDraft.stats.images
   return (
-    <>
-      TODO{" "}
-      <a
-        href="https://github.com/diffplug/gitcasso/issues/80"
-        className="underline"
-      >
-        #80
-      </a>
-      : show every image in the draft
-    </>
+    <ul className="space-y-1">
+      {images.map((img) => (
+        <li key={img.url} className="truncate">
+          {img.alt ? img.alt : img.url}
+        </li>
+      ))}
+    </ul>
   )
 }
