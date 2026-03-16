@@ -1,16 +1,9 @@
 import type { BadgePopupProps } from "@/components/Badge"
 
-export function TextPreview({ row: _row }: BadgePopupProps) {
+export function TextPreview({ row }: BadgePopupProps) {
   return (
-    <>
-      TODO{" "}
-      <a
-        href="https://github.com/diffplug/gitcasso/issues/82"
-        className="underline"
-      >
-        #82
-      </a>
-      : show the syntax-highlighted markdown of the latest draft
-    </>
+    <p className="max-h-32 overflow-y-auto whitespace-pre-wrap break-words">
+      {row.latestDraft.content}
+    </p>
   )
 }
